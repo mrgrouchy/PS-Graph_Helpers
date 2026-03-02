@@ -1140,7 +1140,7 @@ function Get-EntraOAuth2PermissionGrants {
     if ($AppDisplayName) { $results = $results | Where-Object { $_.AppName -like "*$AppDisplayName*" } }
     if ($HighRiskOnly)   { $results = $results | Where-Object { $_.IsHighRisk } }
 
-    $results | Sort-Object IsHighRisk -Descending, AppName
+    $results | Sort-Object @{Expression='IsHighRisk'; Descending=$true}, AppName
 }
 
 function Get-EntraServicePrincipalAppRoleAssignments {
@@ -1198,7 +1198,7 @@ function Get-EntraServicePrincipalAppRoleAssignments {
     }
 
     if ($HighRiskOnly) { $results = $results | Where-Object { $_.IsHighRisk } }
-    $results | Sort-Object IsHighRisk -Descending, AppName, Resource
+    $results | Sort-Object @{Expression='IsHighRisk'; Descending=$true}, AppName, Resource
 }
 
 #endregion
