@@ -1,0 +1,28 @@
+# PowerShell
+*.psm1.bak
+*.psd1.bak
+
+# Credentials / secrets — never commit these
+*.pfx
+*.cer
+*.key
+secrets.ps1
+credentials.ps1
+*.env
+
+# Test output
+TestResults/
+*.xml
+coverage/
+
+# Temp files
+*.tmp
+*.log
+~$*
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini
